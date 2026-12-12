@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.1 — 2026-12-12
+
+### Docs
+- use a neutral platform URL in the examples (#4) (#5)
+
 ## v0.1.0 — 2026-12-12
 
 ### Features
