@@ -20,7 +20,7 @@ name = "pypi"
 kind = "pypi"
 run_by = "github_actions"
 workflow = "publish.yml"
-package = "action-platform-secrets-python"
+package = "action-platform-secrets"
 
 [gitflow.protection]
 enforce = true

@@ -37,9 +37,10 @@ With `[gitflow.protection] enforce = true` in `platform.toml`, the platform prot
 ## Layout
 
 ```
-action_platform_secrets_python/
-├── __init__.py      # version + public API
-└── hello.py         # hello() — dummy
+action_platform_secrets/
+├── abc/             # Transport, Cache
+├── providers/       # TransportHttp, CacheDefault, CacheNone
+└── core/            # Config, Secrets, exceptions
 tests/
 ```
 

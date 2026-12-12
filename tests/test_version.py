@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from action_platform_secrets_python import __version__
+from action_platform_secrets import __version__
 
 ROOT = Path(__file__).resolve().parents[1]
 
