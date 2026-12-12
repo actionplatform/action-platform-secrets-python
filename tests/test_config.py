@@ -1,14 +1,18 @@
 import pytest
 
 from action_platform_secrets import Config
-from action_platform_secrets.core.exception import Unauthorized, Unavailable
+from action_platform_secrets.core.exception import (
+    InsecureUrl,
+    Unauthorized,
+    Unavailable,
+)
 from action_platform_secrets.providers import CacheDefault, TransportHttp
 from tests.fake import FakeTransport
 
 
 def test_defaults_read_the_environment(monkeypatch):
     monkeypatch.setenv("AP_RUNTIME_TOKEN", "apsr_env")
-    monkeypatch.setenv("AP_API_URL", "https://host")
+    monkeypatch.setenv("AP_API_URL", "https://host.example.com")
 
     config = Config()
 
@@ -29,7 +33,7 @@ def test_missing_token(monkeypatch):
     monkeypatch.delenv("AP_RUNTIME_TOKEN", raising=False)
 
     with pytest.raises(Unauthorized):
-        Config(url="https://host")
+        Config(url="https://host.example.com")
 
 
 def test_missing_url(monkeypatch):
@@ -49,7 +53,12 @@ def test_given_transport_needs_no_environment(monkeypatch):
 
 
 def test_repr_never_prints_the_token():
-    config = Config(token="apsr_secret_value", url="https://host")
+    config = Config(token="apsr_secret_value", url="https://host.example.com")
 
     assert "apsr_secret_value" not in repr(config)
     assert "apsr_secret_value" not in repr(config.transport)
+
+
+def test_config_refuses_a_plain_http_url():
+    with pytest.raises(InsecureUrl):
+        Config(token="apsr_x", url="http://platform.example.com")

@@ -1,6 +1,7 @@
 import pytest
 
 from action_platform_secrets.core.exception import (
+    InsecureUrl,
     SecretNotFound,
     Unauthorized,
     Unavailable,
@@ -108,3 +109,32 @@ def test_redirect_is_not_followed(stub):
         transport.list()
 
     assert [path for path, _ in stub.requests] == ["/api/v1/runtime/secrets"]
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://platform.example.com",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+        "http://[::1]:8000",
+    ],
+)
+def test_allowed_urls(url):
+    TransportHttp(url=url, token="x")
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://platform.example.com",
+        "http://127.0.0.1.example.com",
+        "ftp://platform.example.com",
+        "platform.example.com",
+        "https://",
+        "",
+    ],
+)
+def test_refused_urls(url):
+    with pytest.raises(InsecureUrl):
+        TransportHttp(url=url, token="x")

@@ -8,11 +8,12 @@ import urllib.error
 import urllib.request
 from collections.abc import Callable, Sequence
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 from action_platform_secrets.abc.transport import Transport
 from action_platform_secrets.core.exception import (
     MESSAGE_INVALID_RESPONSE,
+    InsecureUrl,
     SecretNotFound,
     Unauthorized,
     Unavailable,
@@ -21,6 +22,7 @@ from action_platform_secrets.core.exception import (
 RUNTIME_PATH = "/api/v1/runtime/secrets"
 RETRY_STATUS = (502, 503, 504)
 UNAUTHORIZED_STATUS = (401, 403)
+LOOPBACK_HOSTS = ("localhost", "127.0.0.1", "::1")
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -62,6 +64,7 @@ class TransportHttp(Transport):
         sleep: Callable[[float], None] = time.sleep,
     ):
         super().__init__()
+        self._check(url)
         self._base = url.rstrip("/") + RUNTIME_PATH
         self._token = token
         self._timeout = timeout
@@ -69,6 +72,18 @@ class TransportHttp(Transport):
         self._backoff = backoff
         self._sleep = sleep
         self._opener = urllib.request.build_opener(NoRedirect)
+
+    @staticmethod
+    def _check(url: str) -> None:
+        parsed = urlparse(url)
+
+        if parsed.scheme == "https" and parsed.hostname:
+            return
+
+        if parsed.scheme == "http" and parsed.hostname in LOOPBACK_HOSTS:
+            return
+
+        raise InsecureUrl(url)
 
     def __repr__(self) -> str:
         return f"TransportHttp(url={self._base!r})"
