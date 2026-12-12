@@ -1,0 +1,26 @@
+[project]
+name = "action-platform-secrets-python"
+type = "library"
+stack = "python"
+template = "poetry"
+ci = "github"
+language = "python"
+runtime = "python3.14"
+
+[source_host]
+kind = "github"
+repo = "actionplatform/action-platform-secrets-python"
+
+[release]
+strategy = "semver"
+changelog = "conventional"
+
+[[deploy.targets]]
+name = "pypi"
+kind = "pypi"
+run_by = "github_actions"
+workflow = "publish.yml"
+package = "action-platform-secrets-python"
+
+[gitflow.protection]
+enforce = true
