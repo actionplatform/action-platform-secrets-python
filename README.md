@@ -32,6 +32,8 @@ secrets.all()
 
 `get` returns one value; `all` returns every secret applied to the token's scope as a dict. Both read through the platform (`GET /api/v1/runtime/secrets[/{name}]`, `Authorization: Bearer <token>`), never from the backend that stores the value.
 
+`AP_API_URL` must be `https://`. A plain `http://` URL is refused with `InsecureUrl` so the runtime token never travels in clear text; loopback hosts (`localhost`, `127.0.0.1`, `::1`) are exempt for development.
+
 ## Cache
 
 Values are cached in memory for 60 seconds by default. Change or turn it off with `Config`:
@@ -50,6 +52,7 @@ Every error derives from `SecretsError`.
 
 | Error | When |
 |-------|------|
+| `InsecureUrl` | the platform URL is not HTTPS and not a loopback host |
 | `SecretNotFound` | the secret is not applied to the token's scope (404) |
 | `Unauthorized` | the token is missing, unknown or revoked (401), or not set |
 | `Unavailable` | the platform cannot answer: backend failure (502), service disabled (409), rate limit (429), network error, or `AP_API_URL` not set |
