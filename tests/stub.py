@@ -10,6 +10,7 @@ class Stub:
     def __init__(self):
         self.requests: list[tuple[str, str]] = []
         self.script: list[int] = []
+        self.redirect = False
         stub = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -19,6 +20,13 @@ class Stub:
             def do_GET(self):
                 auth = self.headers.get("Authorization", "")
                 stub.requests.append((self.path, auth))
+
+                if stub.redirect:
+                    self.send_response(302)
+                    self.send_header("Location", "http://127.0.0.1:1/x")
+                    self.end_headers()
+
+                    return None
 
                 if stub.script:
                     return self._reply(stub.script.pop(0), {"detail": "x"})

@@ -98,3 +98,13 @@ def test_connection_refused():
 
     with pytest.raises(Unavailable):
         transport.list()
+
+
+def test_redirect_is_not_followed(stub):
+    stub.redirect = True
+    transport, _ = build(stub)
+
+    with pytest.raises(Unavailable):
+        transport.list()
+
+    assert [path for path, _ in stub.requests] == ["/api/v1/runtime/secrets"]

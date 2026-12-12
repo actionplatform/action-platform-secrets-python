@@ -23,6 +23,11 @@ RETRY_STATUS = (502, 503, 504)
 UNAUTHORIZED_STATUS = (401, 403)
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_args, **_kwargs):
+        return None
+
+
 class TransportHttp(Transport):
     """
     Import:
@@ -63,6 +68,7 @@ class TransportHttp(Transport):
         self._retries = retries
         self._backoff = backoff
         self._sleep = sleep
+        self._opener = urllib.request.build_opener(NoRedirect)
 
     def __repr__(self) -> str:
         return f"TransportHttp(url={self._base!r})"
@@ -119,7 +125,7 @@ class TransportHttp(Transport):
             },
         )
 
-        with urllib.request.urlopen(request, timeout=self._timeout) as answer:
+        with self._opener.open(request, timeout=self._timeout) as answer:
             try:
                 return json.loads(answer.read().decode("utf-8"))
             except ValueError as error:
