@@ -17,7 +17,7 @@ Issue a runtime token for the app and scope (`action-platform secrets issue prod
 | Variable | Meaning |
 |----------|---------|
 | `AP_RUNTIME_TOKEN` | the runtime token |
-| `AP_API_URL` | the platform base URL, for example `https://cloud.actionplatform.io` |
+| `AP_API_URL` | the platform base URL, for example `https://platform.example.com` |
 
 ## Use
 

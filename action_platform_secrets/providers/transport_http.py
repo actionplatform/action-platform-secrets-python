@@ -39,7 +39,7 @@ class TransportHttp(Transport):
         `class` action_platform_secrets.providers.transport_http.TransportHttp
 
             transport = TransportHttp(
-                url="https://cloud.actionplatform.io",
+                url="https://platform.example.com",
                 token="apsr_...",
             )
 
