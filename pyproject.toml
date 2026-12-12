@@ -1,6 +1,6 @@
 [project]
 name = "action-platform-secrets"
-version = "0.0.0"
+version = "0.1.0"
 authors = [{ name = "Action Platform" }]
 description = "Python SDK for the Action Platform Secrets service"
 readme = "README.md"
@@ -21,7 +21,7 @@ Issues = "https://github.com/actionplatform/action-platform-secrets-python/issue
 
 [tool.poetry]
 name = "action-platform-secrets"
-version = "0.0.0"
+version = "0.1.0"
 description = "Python SDK for the Action Platform Secrets service"
 authors = ["Action Platform"]
 readme = "README.md"
