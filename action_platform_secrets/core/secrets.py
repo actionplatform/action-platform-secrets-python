@@ -18,6 +18,7 @@ class Secrets:
             secrets = Secrets()
             secrets.get("DB_URL")
             secrets.all()
+            secrets.clear()
 
     Args:
         config (Optional[Config]): Transport and cache; defaults read
@@ -45,3 +46,6 @@ class Secrets:
             self.config.cache.post(name, value)
 
         return values
+
+    def clear(self) -> None:
+        self.config.cache.clear()

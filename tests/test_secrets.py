@@ -60,3 +60,23 @@ def test_default_config_needs_the_environment(monkeypatch):
 
     with pytest.raises(Unauthorized):
         Secrets()
+
+
+def test_clear_drops_the_cache():
+    transport, secrets = build(CacheDefault())
+
+    secrets.get("A")
+    secrets.clear()
+    secrets.get("A")
+
+    assert transport.calls == ["A", "A"]
+
+
+def test_not_found_is_never_cached():
+    transport, secrets = build(CacheDefault())
+
+    for _ in range(2):
+        with pytest.raises(SecretNotFound):
+            secrets.get("Z")
+
+    assert transport.calls == ["Z", "Z"]

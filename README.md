@@ -36,7 +36,9 @@ secrets.all()
 
 ## Cache
 
-Values are cached in memory for 60 seconds by default. Change or turn it off with `Config`:
+Read values are kept in the memory of the process, never on disk, for 60 seconds by default: `get` and `all` both fill it, and a secret that was not found is never stored. The cache is thread-safe and dies with the process. `Secrets.clear()` drops it on demand, for example after a rotation. To keep nothing in memory, use `CacheNone`.
+
+Change the TTL or turn the cache off with `Config`:
 
 ```python
 from action_platform_secrets import Config, Secrets
@@ -44,6 +46,10 @@ from action_platform_secrets.providers import CacheDefault, CacheNone
 
 Secrets(Config(cache=CacheDefault(ttl=30)))
 Secrets(Config(cache=CacheNone()))
+
+secrets = Secrets()
+secrets.get("DB_URL")
+secrets.clear()
 ```
 
 ## Errors
