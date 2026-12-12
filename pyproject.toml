@@ -1,8 +1,8 @@
 [project]
-name = "action-platform-secrets-python"
+name = "action-platform-secrets"
 version = "0.0.0"
 authors = [{ name = "Action Platform" }]
-description = "Poetry package"
+description = "Python SDK for the Action Platform Secrets service"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
@@ -20,14 +20,14 @@ Repository = "https://github.com/actionplatform/action-platform-secrets-python"
 Issues = "https://github.com/actionplatform/action-platform-secrets-python/issues"
 
 [tool.poetry]
-name = "action-platform-secrets-python"
+name = "action-platform-secrets"
 version = "0.0.0"
-description = "Poetry package"
+description = "Python SDK for the Action Platform Secrets service"
 authors = ["Action Platform"]
 readme = "README.md"
 license = "Apache-2.0"
 package-mode = true
-packages = [{ include = "action_platform_secrets_python" }]
+packages = [{ include = "action_platform_secrets" }]
 
 [tool.poetry.dependencies]
 python = ">=3.11"

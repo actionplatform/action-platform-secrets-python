@@ -43,11 +43,12 @@ ignore = [
 # Allowed configurations for specific rules
 [lint.per-file-ignores]
 "__init__.py" = ["F401"]         # Allow unused imports in __init__.py
+"**/cache_none.py" = ["ARG002"]
 "tests/**" = ["ARG001", "S101"]  # Allow unused arguments and assert in tests
 
 # Import sorting (isort)
 [lint.isort]
-known-first-party = ["action_platform_secrets_python"]
+known-first-party = ["action_platform_secrets"]
 force-single-line = false
 
 # Formatting (alternative to black)
