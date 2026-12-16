@@ -26,6 +26,6 @@ package = "action-platform-secrets"
 enforce = true
 
 [[scopes]]
-name = "prod"
+name = "library-production"
 kind = "library"
-criticality = "high"
+criticality = "medium"
