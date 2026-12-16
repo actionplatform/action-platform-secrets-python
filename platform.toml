@@ -24,3 +24,8 @@ package = "action-platform-secrets"
 
 [gitflow.protection]
 enforce = true
+
+[[scopes]]
+name = "prod"
+kind = "library"
+criticality = "high"
